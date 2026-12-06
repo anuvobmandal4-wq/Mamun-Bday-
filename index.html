@@ -8,30 +8,36 @@
     :root {
       --accent: #f59e0b;
       --accent-2: #ec4899;
-      --card: rgba(255, 255, 255, 0.95);
+      --card: #ffffff;
       --text: #1e293b;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 1.5rem;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #f8fafc;
-      overflow-x: hidden;
-
-      /* Background photo + dark gradient tint for readability */
       background-color: #0f172a;
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.75)),
-        url('teacher.jpg');
+        linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.72)),
+        url("teacher.jpg");
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
+      overflow-x: hidden;
     }
 
     .stage {
@@ -39,18 +45,26 @@
       max-width: 450px;
       text-align: center;
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
 
     /* Closed Envelope State */
     .envelope-wrap {
+      display: block;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.35s ease, opacity 0.4s ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.3s ease, opacity 0.35s ease;
     }
 
-    .envelope-wrap:hover {
-      transform: translateY(-4px) scale(1.02);
+    .envelope-wrap:active {
+      transform: scale(0.97);
+    }
+
+    .envelope-wrap.opening {
+      opacity: 0;
+      transform: scale(0.92) translateY(-16px);
+      pointer-events: none;
     }
 
     .envelope {
@@ -61,7 +75,287 @@
       background: linear-gradient(135deg, #fde68a, #f59e0b);
       border-radius: 14px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-      display: grid;
-      place-items: center;
-      overflow:
-        
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 102px solid #fbbf24;
+      z-index: 2;
+    }
+
+    .seal {
+      position: relative;
+      z-index: 3;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #be123c;
+      color: #ffffff;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .prompt {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: #f8fafc;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Revealed Birthday Card */
+    .card {
+      display: none;
+      background: var(--card);
+      color: var(--text);
+      padding: 2rem 1.75rem;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.55s ease forwards;
+    }
+
+    .card.visible {
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      margin: 0 0 1.25rem;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .quote-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.15rem 1.1rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+      transition: opacity 0.2s ease;
+    }
+
+    .quote-box.swap {
+      opacity: 0;
+    }
+
+    blockquote {
+      margin: 0 0 0.55rem;
+      font-size: 1.12rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .author {
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    button {
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      color: #ffffff;
+      border: 0;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <main class="stage">
+    <div class="envelope-wrap" id="envelopeWrap" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="seal">🎂</div>
+      </div>
+      <div class="prompt">Tap the envelope to open your birthday card</div>
+    </div>
+
+    <section class="card" id="card">
+      <div class="badge">Happy Birthday!</div>
+      <h1 id="headline"></h1>
+
+      <div class="quote-box" id="quoteBox">
+        <blockquote id="quote">Loading...</blockquote>
+        <div class="author" id="author">— Mamun Sir</div>
+      </div>
+
+      <button type="button" onclick="nextQuote()">Another iconic quote ✨</button>
+    </section>
+  </main>
+
+  <script>
+    const teacherName = "Mamun Sir";
+    const headlineText = "Thank you for wishing Our dearest Mamun Sir happy birthday";
+
+    const quotes = [
+      "We learn from our mistakes to repeat the same mistakes",
+      "Hoccha na bhaia",
+      "Yo bhaia",
+      "Manush hoy brain ba chehara khrp hoy apnader 2 tai khrp",
+      "Valo bolechen bhaia like dilam",
+      "had tied his hairs today...................",
+      "Exam,, Exam,, Exam,, Exam,, E X A Mmmmmmmmm..",
+      "Shaheed Minaar ke Nobo-bodhur moto sajiyecche................... Looking Awesome.......",
+      "Valobashar age ki jantam, valobashi, e kothatao bole dite hoy?",
+      "Bodhu kon alo laglo chokhe......",
+      "Tomader ayu to simito... Tarpor"
+    ];
+
+    let lastIndex = -1;
+    let opened = false;
+
+    document.getElementById("headline").textContent = headlineText;
+
+    function pickQuote() {
+      if (!quotes.length) return;
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * quotes.length);
+      } while (quotes.length > 1 && idx === lastIndex);
+      lastIndex = idx;
+
+      document.getElementById("quote").textContent = "“" + quotes[idx] + "”";
+      document.getElementById("author").textContent = "— " + teacherName;
+    }
+
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+
+      const wrap = document.getElementById("envelopeWrap");
+      const card = document.getElementById("card");
+
+      pickQuote();
+      wrap.classList.add("opening");
+
+      setTimeout(function () {
+        wrap.style.display = "none";
+        card.classList.add("visible");
+        launchConfetti();
+      }, 320);
+    }
+
+    function nextQuote() {
+      const box = document.getElementById("quoteBox");
+      box.classList.add("swap");
+      setTimeout(function () {
+        pickQuote();
+        box.classList.remove("swap");
+      }, 180);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#f59e0b", "#ec4899", "#38bdf8", "#a855f7", "#34d399"];
+      const pieces = [];
+      for (let i = 0; i < 75; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 0.5,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.2 + Math.random() * 3.5,
+          vx: -1.5 + Math.random() * 3,
+          rot: Math.random() * Math.PI * 2,
+          vrot: -0.08 + Math.random() * 0.16
+        });
+      }
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        frames++;
+        if (frames < 180) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
