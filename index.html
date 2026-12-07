@@ -9,7 +9,7 @@
       --accent: #f59e0b;
       --accent-2: #ec4899;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
     }
 
     * {
@@ -25,14 +25,15 @@
 
     body {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 1.5rem 1.25rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f8fafc;
       background-color: #0f172a;
       background-image:
-        linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.72)),
+        linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.78)),
         url("teacher.jpg");
       background-size: cover;
       background-position: center top;
@@ -42,97 +43,212 @@
 
     .stage {
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       text-align: center;
       position: relative;
       z-index: 5;
     }
 
-    /* Closed Envelope State */
-    .envelope-wrap {
-      display: block;
+    /* === STAGE 1: TWO ARMS TAKING ENVELOPE & PUSHING IT UP === */
+    .handoff-wrap {
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.3s ease, opacity 0.35s ease;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 1.5rem 1.25rem 1.4rem;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, opacity 0.35s ease;
     }
 
-    .envelope-wrap:active {
-      transform: scale(0.97);
+    .handoff-wrap:active {
+      transform: scale(0.98);
     }
 
-    .envelope-wrap.opening {
+    .handoff-wrap.hiding {
       opacity: 0;
-      transform: scale(0.92) translateY(-16px);
+      transform: scale(0.95) translateY(-10px);
       pointer-events: none;
     }
 
-    .envelope {
+    .handoff-label {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .scene-box {
       position: relative;
-      width: 280px;
+      width: 100%;
+      max-width: 340px;
       height: 185px;
-      margin: 0 auto 1.25rem;
+      margin: 0 auto 1.15rem;
+      background: radial-gradient(circle at 50% 55%, rgba(251, 191, 36, 0.16), rgba(30, 41, 59, 0.72));
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .up-cue {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.15rem;
+      color: #fde047;
+      font-weight: 800;
+      animation: cueBounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes cueBounce {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.55; }
+      50% { transform: translate(-50%, -6px); opacity: 1; }
+    }
+
+    .handoff-wrap.pushing .up-cue {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .lift-unit {
+      position: relative;
+      width: 240px;
+      height: 118px;
+      margin-top: 22px;
+      animation: idleLift 2.1s ease-in-out infinite;
+    }
+
+    @keyframes idleLift {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    .handoff-wrap.pushing .lift-unit {
+      animation: pushUpward 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pushUpward {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+      }
+      20% {
+        transform: translate3d(0, 8px, 0) scale(1.03);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(0, -210px, 0) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    .env-box {
+      position: relative;
+      width: 116px;
+      height: 76px;
+      margin: 0 auto;
       background: linear-gradient(135deg, #fde68a, #f59e0b);
-      border-radius: 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      border-radius: 10px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    .flap {
+    .env-flap {
       position: absolute;
       top: 0;
       left: 0;
       width: 0;
       height: 0;
-      border-left: 140px solid transparent;
-      border-right: 140px solid transparent;
-      border-top: 102px solid #fbbf24;
-      z-index: 2;
+      border-left: 58px solid transparent;
+      border-right: 58px solid transparent;
+      border-top: 42px solid #fbbf24;
     }
 
-    .seal {
+    .env-seal {
       position: relative;
       z-index: 3;
-      width: 58px;
-      height: 58px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: #be123c;
       color: #ffffff;
-      font-size: 1.45rem;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      animation: pulse 1.8s infinite;
+      margin-top: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-
-    .prompt {
-      display: inline-block;
-      background: rgba(15, 23, 42, 0.78);
-      padding: 0.55rem 1rem;
+    .arm {
+      position: absolute;
+      bottom: -8px;
+      width: 76px;
+      height: 22px;
       border-radius: 999px;
-      font-size: 0.95rem;
-      color: #f8fafc;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+      transition: transform 0.25s ease;
     }
 
-    /* Revealed Birthday Card */
+    .arm-left {
+      left: 4px;
+      background: linear-gradient(90deg, #d99b72, #f1c29b);
+      transform: rotate(-28deg);
+      transform-origin: left center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .arm-right {
+      right: 4px;
+      background: linear-gradient(270deg, #d99b72, #f1c29b);
+      transform: rotate(28deg);
+      transform-origin: right center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .handoff-wrap.pushing .arm-left {
+      transform: translate3d(8px, -8px, 0) rotate(-34deg);
+    }
+
+    .handoff-wrap.pushing .arm-right {
+      transform: translate3d(-8px, -8px, 0) rotate(34deg);
+    }
+
+    .prompt-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.35);
+      line-height: 1.3;
+    }
+
+    /* === STAGE 2: REVEALED QUOTE CARD === */
     .card {
       display: none;
       background: var(--card);
       color: var(--text);
-      padding: 2rem 1.75rem;
-      border-radius: 20px;
+      padding: 1.75rem 1.4rem 1.5rem;
+      border-radius: 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      animation: popIn 0.55s ease forwards;
+      animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .card.visible {
@@ -154,63 +270,100 @@
       display: inline-block;
       background: #fef3c7;
       color: #b45309;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 0.35rem 0.8rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.75rem;
     }
 
     h1 {
-      font-size: 1.32rem;
-      margin: 0 0 1.25rem;
+      font-size: 1.28rem;
+      margin: 0 0 1.1rem;
       color: #0f172a;
       line-height: 1.35;
     }
 
     .quote-box {
       background: #f8fafc;
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
       padding: 1.15rem 1.1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
       text-align: left;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .quote-box.swap {
       opacity: 0;
+      transform: translateY(5px);
     }
 
     blockquote {
-      margin: 0 0 0.55rem;
-      font-size: 1.12rem;
+      margin: 0 0 0.5rem;
+      font-size: 1.14rem;
       line-height: 1.45;
-      font-weight: 600;
+      font-weight: 700;
       color: #0f172a;
     }
 
     .author {
       font-size: 0.88rem;
+      font-weight: 600;
       color: #64748b;
     }
 
-    button {
+    .story-callout {
+      background: linear-gradient(135deg, #fdf2f8, #fffbeb);
+      border: 2px dashed #ec4899;
+      color: #9d174d;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    button.next-btn {
       background: linear-gradient(135deg, #f59e0b, #ec4899);
       color: #ffffff;
       border: 0;
-      padding: 0.8rem 1.4rem;
+      padding: 0.82rem 1.5rem;
       border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.96rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.32);
+      transition: transform 0.15s ease;
     }
 
-    button:active {
+    button.next-btn:active {
       transform: scale(0.97);
+    }
+
+    .credits {
+      margin-top: 1.1rem;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.7rem 1rem;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .credits span {
+      display: inline-block;
+      margin: 0 0.35rem;
+      white-space: nowrap;
+    }
+
+    .credits strong {
+      color: #fbbf24;
     }
 
     canvas#confetti {
@@ -219,7 +372,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 10;
+      z-index: 20;
     }
   </style>
 </head>
@@ -227,81 +380,108 @@
   <canvas id="confetti"></canvas>
 
   <main class="stage">
-    <div class="envelope-wrap" id="envelopeWrap" onclick="openEnvelope()">
-      <div class="envelope">
-        <div class="flap"></div>
-        <div class="seal">🎂</div>
+    <div class="handoff-wrap" id="handoffWrap" onclick="pushEnvelopeUp()">
+      <div class="handoff-label">From May ’27 A2</div>
+
+      <div class="scene-box">
+        <div class="up-cue">↑</div>
+        <div class="lift-unit">
+          <div class="arm arm-left"></div>
+          <div class="env-box">
+            <div class="env-flap"></div>
+            <div class="env-seal">🎂</div>
+          </div>
+          <div class="arm arm-right"></div>
+        </div>
       </div>
-      <div class="prompt">Tap the envelope to open your birthday card</div>
+
+      <div class="prompt-btn">Press to wish Mamun Sir happy birthday</div>
     </div>
 
     <section class="card" id="card">
-      <div class="badge">Happy Birthday!</div>
-      <h1 id="headline"></h1>
+      <div class="badge">Happy Birthday, Sir!</div>
+      <h1>Thank you for wishing our dearest Mamun Sir happy birthday</h1>
 
       <div class="quote-box" id="quoteBox">
         <blockquote id="quote">Loading...</blockquote>
-        <div class="author" id="author">— Mamun Sir</div>
+        <div class="author">— Mamun Sir</div>
       </div>
 
-      <button type="button" onclick="nextQuote()">Another iconic quote ✨</button>
+      <div class="story-callout">
+        📸 Screenshot your quote &amp; put it on your Insta story—no skipping!
+      </div>
+
+      <button class="next-btn" type="button" onclick="nextQuote()">Another iconic quote ✨</button>
     </section>
+
+    <footer class="credits">
+      <span><strong>Dev:</strong> @anuvob_mandal</span>
+      <span><strong>Quotes:</strong> @asmfaiab</span>
+      <span><strong>Sponsor:</strong> @Shudd_ho05</span>
+    </footer>
   </main>
 
   <script>
-    const teacherName = "Mamun Sir";
-    const headlineText = "Thank you for wishing Our dearest Mamun Sir happy birthday";
-
-    const quotes = [
-      "We learn from our mistakes to repeat the same mistakes",
-      "Hoccha na bhaia",
+    var quotes = [
       "Yo bhaia",
-      "Manush hoy brain ba chehara khrp hoy apnader 2 tai khrp",
-      "Valo bolechen bhaia like dilam",
-      "had tied his hairs today...................",
-      "Exam,, Exam,, Exam,, Exam,, E X A Mmmmmmmmm..",
-      "Shaheed Minaar ke Nobo-bodhur moto sajiyecche................... Looking Awesome.......",
-      "Valobashar age ki jantam, valobashi, e kothatao bole dite hoy?",
-      "Bodhu kon alo laglo chokhe......",
-      "Tomader ayu to simito... Tarpor"
+      "hocche na bhaia hocche",
+      "woww",
+      "valo bolechen bhaia like dilam",
+      "we learn from our mistakes to repeat the same mistake",
+      "manush er either results kharap hoy or chehara, apnader 2 tai kharap",
+      "ayyyy",
+      "exactly etai copy korben",
+      "tomar to bhoy lage mirror dekhle",
+      "Exam,,exam,,exam,,EX A Mmmmmmmmmm",
+      "brain to chiloi na ar heart o harai gece jedin thaka reply asha bondho hoyeche",
+      "assume koren ami ekta water molecule",
+      "veryy gooood- hoy ni",
+      "portee hobe bhaia",
+      "cholen bujhiii",
+      "Sir 3 ta kotha bolbo",
+      "Sir apnar nam ta bhule gesi",
+      "grade koto ashcha bhaia?",
+      "bhaia koi jaccho? O level batch chuti diyeche nki",
+      "tumi kobul bolar practice koro",
+      "Sodium hypobromite NaBrO eta to o bolechilo - Na Bro"
     ];
 
-    let lastIndex = -1;
-    let opened = false;
-
-    document.getElementById("headline").textContent = headlineText;
+    var lastIndex = -1;
+    var opened = false;
 
     function pickQuote() {
       if (!quotes.length) return;
-      let idx;
-      do {
-        idx = Math.floor(Math.random() * quotes.length);
-      } while (quotes.length > 1 && idx === lastIndex);
+      var idx = Math.floor(Math.random() * quotes.length);
+      if (quotes.length > 1 && idx === lastIndex) {
+        idx = (idx + 1) % quotes.length;
+      }
       lastIndex = idx;
-
       document.getElementById("quote").textContent = "“" + quotes[idx] + "”";
-      document.getElementById("author").textContent = "— " + teacherName;
     }
 
-    function openEnvelope() {
+    function pushEnvelopeUp() {
       if (opened) return;
       opened = true;
 
-      const wrap = document.getElementById("envelopeWrap");
-      const card = document.getElementById("card");
+      var wrap = document.getElementById("handoffWrap");
+      var card = document.getElementById("card");
 
       pickQuote();
-      wrap.classList.add("opening");
+      wrap.classList.add("pushing");
+
+      setTimeout(function () {
+        wrap.classList.add("hiding");
+      }, 620);
 
       setTimeout(function () {
         wrap.style.display = "none";
         card.classList.add("visible");
         launchConfetti();
-      }, 320);
+      }, 880);
     }
 
     function nextQuote() {
-      const box = document.getElementById("quoteBox");
+      var box = document.getElementById("quoteBox");
       box.classList.add("swap");
       setTimeout(function () {
         pickQuote();
@@ -310,15 +490,15 @@
     }
 
     function launchConfetti() {
-      const canvas = document.getElementById("confetti");
+      var canvas = document.getElementById("confetti");
       if (!canvas || !canvas.getContext) return;
-      const ctx = canvas.getContext("2d");
+      var ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const colors = ["#f59e0b", "#ec4899", "#38bdf8", "#a855f7", "#34d399"];
-      const pieces = [];
-      for (let i = 0; i < 75; i++) {
+      var colors = ["#f59e0b", "#ec4899", "#38bdf8", "#a855f7", "#34d399"];
+      var pieces = [];
+      for (var i = 0; i < 80; i++) {
         pieces.push({
           x: Math.random() * canvas.width,
           y: Math.random() * -canvas.height * 0.5,
@@ -332,11 +512,11 @@
         });
       }
 
-      let frames = 0;
+      var frames = 0;
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = 0; i < pieces.length; i++) {
-          const p = pieces[i];
+        for (var i = 0; i < pieces.length; i++) {
+          var p = pieces[i];
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vrot;
